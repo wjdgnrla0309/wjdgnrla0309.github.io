@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
-// 나의 미래설계: 목표 공고에서 거꾸로 졸업까지의 학기를 설계한다.
-// 출처: Notion 수강과목 DB(학기별 수강 계획), 열관리 로드맵(2026.10–2027.12), 공학자의 진로설계 3주차 자료. 공고 요건처럼 확인 못 한 값은 [확인 필요]로 둔다.
+// 나의 미래설계: 목표 공고에서 거꾸로 졸업까지의 학기를 설계한다. 모든 본문은 E()로 편집 모드에서 수정 가능(브라우저 localStorage 저장).
+// 출처: Notion 수강과목 DB(학기별 수강 계획), 열관리 로드맵(2026.10–2027.12), 공학자의 진로설계 3주차 자료. 확인 못 한 값은 [확인 필요]로 둔다.
 type Ed = (id: string, d: string) => ReactNode
 type Hd = (n: number, t: string) => ReactNode
 
-// 거꾸로 읽는 순서: 졸업 → 지금. [시점, 목표, 수강(Notion), 활동]
+// 거꾸로 읽는 순서: 졸업 → 지금. [시점, 목표, 수강(Notion), 활동, 졸업행 여부]
 const STEPS: [string, string, string, string, boolean?][] = [
   ['졸업 2029.02', '졸업요건 충족 (4-2 종료 기준 추정, 학교 졸업사정으로 확인 필요)', '', '', true],
   ['4-2 · 2028-2 (13학점)', '자동차 열관리 R&D 지원, 기술면접', '유체기계, 멀티스케일 열유체공학, 스포츠팬과스포츠마케팅, 타과콜라주, 융탐4(미정)', '9~12월 지원 · 인턴·프로젝트 경험을 직무와 연결해 설명'],
@@ -12,6 +12,15 @@ const STEPS: [string, string, string, string, boolean?][] = [
   ['3-2 · 2027-2 (18학점)', 'Cold Plate·1D 기초, 겨울 인턴 지원자료 완성 (2027.12)', '기계요소설계, 열유체공학실험, 창의적종합설계 I, 공기조화 및 냉동공학, 융탐2, 시스템모델링 및 제어', 'Battery Cold Plate CFD(Tmax·ΔT·ΔP·펌핑파워) · 1D 냉각회로 입문 · 겨울 인턴 지원 · KUMA 대회 데이터 정리(9월) · CV·프로젝트 1p'],
   ['3-1 · 2027-1 (18학점)', '열전달·CHT·Mesh 독립성·검증 적용 (2027.06)', '기구학, 전산지원제도, 융탐1, 전산열유체공학, 열전달, 수치해석', '첫 번째 승부 학기 · 손계산과 Fluent 결과 비교 · 여름 인턴 지원(열관리 직무일 때만) · KUMA 냉각계 상세설계·실차 제작·시험(대회 2027년 8월 말 예상, 미확정)'],
   ['2-2 · 2026-2 (지금, 20학점)', '유체 기본·Fluent 해석 순서를 설명 (2026.12) → 압력손실·Porous Media, CSV 그래프화 (2027.02)', '컴퓨팅적사고(재수강), 창의적공학설계, 고체역학, 유체역학, 기계공작실습, 동역학, 미래첨단기술의 이해 I·II, 공학자의 진로설계', '전공·GPA 1순위 · KUMA 냉각계 구조·필요 데이터 정리 · OPIc 준비(저강도 유지)'],
+]
+
+// 공고에서 확인할 항목 ↔ 내 준비 계획
+const REQ: [string, string][] = [
+  ['직무 관련 경험', '2027 여름·겨울 인턴(열관리 직무일 때), Battery Cold Plate CFD, KUMA 냉각계 실차 시험'],
+  ['전공·해석 역량', '열전달·수치해석·전산열유체(3-1) → Fluent, Porous Media, CHT·Mesh 독립성·검증'],
+  ['학점', '현재 전체 GPA 3.81(2026-1 성적표 기준) · 핵심 과목 A/A+ 목표, 재수강 성적 확보'],
+  ['어학', 'OPIc 준비 (전공을 침범하지 않는 저강도 유지) · 목표 등급 [확인 필요]'],
+  ['도구·AI 활용', 'Python 최소기초(numpy·pandas·matplotlib) · 열유체 계산·데이터 처리·자동화에 활용'],
 ]
 
 export function futureSlides(E: Ed, Head: Hd): ReactNode[] {
@@ -24,34 +33,28 @@ export function futureSlides(E: Ed, Head: Hd): ReactNode[] {
         <div className="wa-card"><b>목표 공고 시점</b>{E('fd_when', '2028년 하반기 신입 공고 (4-2 시작 전후)\n[공채 시기는 수업 예시 자료의 삼성 9월 채용을 참고한 가정, 2028년 공고는 확인 필요]')}</div>
       </div>
       <table className="wa-table wa-plan"><thead><tr><th>공고에서 확인할 항목</th><th>공고 기재 내용</th><th>내 준비 계획</th></tr></thead><tbody>
-        {([
-          ['직무 관련 경험', '2027 여름·겨울 인턴(열관리 직무일 때), Battery Cold Plate CFD, KUMA 냉각계 실차 시험'],
-          ['전공·해석 역량', '열전달·수치해석·전산열유체(3-1) → Fluent, Porous Media, CHT·Mesh 독립성·검증'],
-          ['학점', '현재 전체 GPA 3.81(2026-1 성적표 기준) · 핵심 과목 A/A+ 목표, 재수강 성적 확보'],
-          ['어학', 'OPIc 준비 (전공을 침범하지 않는 저강도 유지) · 목표 등급 [확인 필요]'],
-          ['도구·AI 활용', 'Python 최소기초(numpy·pandas·matplotlib) · 열유체 계산·데이터 처리·자동화에 활용'],
-        ] as const).map(([k, v], i) => <tr key={k}><td>{k}</td><td>{E(`fd_req${i}`, '[이 직무 공고 확인 후 입력]')}</td><td>{v}</td></tr>)}
+        {REQ.map(([k, v], i) => <tr key={i}><td>{E(`fd_rk${i}`, k)}</td><td>{E(`fd_req${i}`, '[이 직무 공고 확인 후 입력]')}</td><td>{E(`fd_rp${i}`, v)}</td></tr>)}
       </tbody></table>
-      <div className="wa-card"><b>왜 공고에서 출발하나</b><p>2024년 선배 미래설계 35건 중 구체적 직무를 적은 비율은 29%, 구체적 기업·기관 26%, 인턴·현장경험 17%였습니다. 반면 기업이 신입 채용에서 가장 중요하게 보는 것은 '직무 관련 업무 경험'(67.6%, 경총 2026.3)입니다. 그래서 직무와 공고를 먼저 정하고 학기별 경험을 거꾸로 채웁니다. (출처: 공학자의 진로설계 3주차 자료)</p></div>
+      <div className="wa-card"><b>왜 공고에서 출발하나</b><p>{E('fd_why', "2024년 선배 미래설계 35건 중 구체적 직무를 적은 비율은 29%, 구체적 기업·기관 26%, 인턴·현장경험 17%였습니다. 반면 기업이 신입 채용에서 가장 중요하게 보는 것은 '직무 관련 업무 경험'(67.6%, 경총 2026.3)입니다. 그래서 직무와 공고를 먼저 정하고 학기별 경험을 거꾸로 채웁니다. (출처: 공학자의 진로설계 3주차 자료)")}</p></div>
     </>,
     <>
       {Head(7, '나의 미래설계 ② 학기별 역산 로드맵')}
       <h4>졸업에서 지금으로, 거꾸로 읽습니다 (수강은 Notion 수강 계획 기준)</h4>
-      <div className="wa-tl">{STEPS.map(([t, goal, courses, acts, end]) => <div key={t} className={`wa-tl-r${end ? ' end' : ''}`}>
-        <strong>{t}</strong>
-        <div><p><b>목표</b> {goal}</p>{courses && <p><b>수강</b> {courses}</p>}{acts && <p><b>활동</b> {acts}</p>}</div>
+      <div className="wa-tl">{STEPS.map(([t, goal, courses, acts, end], i) => <div key={i} className={`wa-tl-r${end ? ' end' : ''}`}>
+        <strong>{E(`fd_s${i}t`, t)}</strong>
+        <div><p><b>목표</b>{E(`fd_s${i}g`, goal)}</p>{courses && <p><b>수강</b>{E(`fd_s${i}c`, courses)}</p>}{acts && <p><b>활동</b>{E(`fd_s${i}a`, acts)}</p>}</div>
       </div>)}</div>
-      <p className="wa-hint">KUMA 대회 일정은 예상 기준이며, 공식 일정이 확정되면 제작·시험 마감을 함께 조정합니다.</p>
+      <p className="wa-hint">{E('fd_tlnote', 'KUMA 대회 일정은 예상 기준이며, 공식 일정이 확정되면 제작·시험 마감을 함께 조정합니다.')}</p>
     </>,
     <>
       {Head(8, '나의 미래설계 ③ 실행 기준')}
       <div className="wa-grid2">
-        <div className="wa-card"><b>시간 배분 (계획 시간 10 기준)</b><p>전공 4.5 · KUMA 2.75 · 연구실 1.5 · 영어 0.75 · 취업 0.5<br />시험 2주 전: 전공 8.0 · 연구실 0.25 · 영어 0.5 · 취업 0.5 · KUMA 0.75</p></div>
-        <div className="wa-card"><b>중단·축소 규칙</b><p>시험 2주 전에는 신규 CFD·Python·개인 프로젝트 학습을 멈춥니다. 새 툴은 Fluent → Python 데이터 처리 → 1D 순서로 하나씩 배웁니다. 새 활동을 추가할 때는 포기할 활동과 시간을 먼저 정합니다.</p></div>
+        <div className="wa-card"><b>시간 배분 (계획 시간 10 기준)</b><p>{E('fd_time', '전공 4.5 · KUMA 2.75 · 연구실 1.5 · 영어 0.75 · 취업 0.5\n시험 2주 전: 전공 8.0 · 연구실 0.25 · 영어 0.5 · 취업 0.5 · KUMA 0.75')}</p></div>
+        <div className="wa-card"><b>중단·축소 규칙</b><p>{E('fd_rule', '시험 2주 전에는 신규 CFD·Python·개인 프로젝트 학습을 멈춥니다. 새 툴은 Fluent → Python 데이터 처리 → 1D 순서로 하나씩 배웁니다. 새 활동을 추가할 때는 포기할 활동과 시간을 먼저 정합니다.')}</p></div>
       </div>
       <div className="wa-grid2">
-        <div className="wa-card"><b>단계별 통과 기준</b><p>2026.12 유체 기본·Fluent 해석 순서 설명<br />2027.02 압력손실·Porous Media 이해, CSV 그래프화<br />2027.06 열전달·CHT·Mesh 독립성·검증 적용<br />2027.12 Cold Plate·1D 기초, 겨울 인턴 지원자료 완성</p></div>
-        <div className="wa-card"><b>Who am I와의 연결</b><p>1장 키워드(끈기·성장·긍정의 사고)를 위 통과 기준으로 학기마다 확인합니다. 시험 2주 전 중단 규칙처럼 하지 않을 것을 정하는 것도 끈기의 일부로 봅니다.</p></div>
+        <div className="wa-card"><b>단계별 통과 기준</b><p>{E('fd_pass', '2026.12 유체 기본·Fluent 해석 순서 설명\n2027.02 압력손실·Porous Media 이해, CSV 그래프화\n2027.06 열전달·CHT·Mesh 독립성·검증 적용\n2027.12 Cold Plate·1D 기초, 겨울 인턴 지원자료 완성')}</p></div>
+        <div className="wa-card"><b>Who am I와의 연결</b><p>{E('fd_link', '1장 키워드(끈기·성장·긍정의 사고)를 위 통과 기준으로 학기마다 확인합니다. 시험 2주 전 중단 규칙처럼 하지 않을 것을 정하는 것도 끈기의 일부로 봅니다.')}</p></div>
       </div>
       <div className="wa-card"><b>확인 필요 (추정으로 채우지 않은 항목)</b>
         <p>{E('fd_todo', '① 이 직무 공고들의 공통 요건·일정 (공고를 확인하면 1장 표에 입력)\n② 2027년 KUMA 대회 공식 일정\n③ 미취득 계획 학점 합계 80학점(MD 선택 후보 6학점 포함)이 잔여 77학점을 충족하는지, 졸업 시점이 2029.02가 맞는지 — 학교 졸업사정으로 확인\n④ 2028년 지원 시기와 대학원 진학 여부 — 졸업 일정·직무 요건에 맞춰 다시 판단')}</p></div>

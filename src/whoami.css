@@ -31,6 +31,7 @@
 .wa-tl-r p{margin:0 0 6px;font-size:1rem}
 .wa-tl-r p b{color:var(--blue);margin-right:6px}
 .wa-plan td{text-align:left;vertical-align:top}
+.wa-slide.editing .wa-tl .wa-ed{display:inline}
 @media(max-width:900px){.wa-tl-r{grid-template-columns:1fr}}
 
 .wa-slide > *,
