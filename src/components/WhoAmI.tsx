@@ -1,4 +1,5 @@
 import { useEffect, useState, type ChangeEvent } from 'react'
+import { futureSlides } from './futureDesign'
 const KEY = 'whoami-slides'
 type Store = Record<string, string>
 const load = (): Store => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') } catch { return {} } }
@@ -11,6 +12,7 @@ export function WhoAmI({ onClose }: { onClose: () => void }) {
   const [store, setStore] = useState<Store>(load)
   const [edit, setEdit] = useState(false)
   const [page, setPage] = useState(0)
+  const [part, setPart] = useState(0) // 0: Who am I, 1: 나의 미래설계
   const set = (k: string, v: string) => setStore(s => { const n = { ...s, [k]: v }; save(n); return n })
   // 편집 가능한 칸: 저장값이 없으면 템플릿 안내문을 흐리게 보여 준다
   const E = (id: string, d: string) => {
@@ -27,7 +29,7 @@ export function WhoAmI({ onClose }: { onClose: () => void }) {
     return <div className="wa-img">{store[id] ?? def ? <img src={store[id] ?? def} alt={def ? '영암 트랙데이에서 KUMA 팀원들과 포뮬러 차량 앞에서 찍은 단체사진' : label} /> : <p>{label}</p>}{edit && <label className="wa-btn">이미지 선택<input type="file" accept="image/*" hidden onChange={onFile} /></label>}</div>
   }
   const Head = (_n: number, t: string) => <header className="wa-head"><div><h3>{t}</h3><p>기계자동차공학 · 열관리에 관심</p></div><small>KIM JEONGHU</small></header>
-  const slides = [
+  const whoSlides = [
     <>
       {Head(1, "나는 누구인가?")}
       <h4>나를 한 문장으로 소개한다면</h4>
@@ -79,23 +81,25 @@ export function WhoAmI({ onClose }: { onClose: () => void }) {
       </div>
     </>,
   ]
+  const slides = part === 0 ? whoSlides : futureSlides(E, Head)
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
     document.body.style.overflow = 'hidden'; window.addEventListener('keydown', k)
     return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', k) }
   }, [onClose])
-  const go = (n: number) => setPage(Math.min(4, Math.max(0, n)))
-  return <div className="wa-overlay" role="dialog" aria-modal="true" aria-label="Who am I"><div className="wa-panel">
-    <div className="wa-top"><h2>Who am I</h2><button className="wa-btn" onClick={onClose} aria-label="닫기">✕ 닫기</button></div>
+  const go = (n: number) => setPage(Math.min(slides.length - 1, Math.max(0, n)))
+  return <div className="wa-overlay" role="dialog" aria-modal="true" aria-label="콜라주"><div className="wa-panel">
+    <div className="wa-top"><h2>콜라주</h2><button className="wa-btn" onClick={onClose} aria-label="닫기">✕ 닫기</button></div>
+    <div className="wa-bar"><div>{['Who am I', '나의 미래설계'].map((n, i) => <button key={n} className={`wa-tab${i === part ? ' on' : ''}`} onClick={() => { setPart(i); setPage(0) }}>{n}</button>)}</div></div>
     <div className="wa-bar">
-      <div>{[0, 1, 2, 3, 4].map(i => <button key={i} className={`wa-tab${i === page ? ' on' : ''}`} onClick={() => go(i)}>{i + 1}</button>)}</div>
+      <div>{slides.map((_, i) => <button key={i} className={`wa-tab${i === page ? ' on' : ''}`} onClick={() => go(i)}>{i + 1}</button>)}</div>
       <div>
         <button className={`wa-btn${edit ? ' on' : ''}`} onClick={() => setEdit(v => !v)}>{edit ? '편집 완료' : '편집 모드'}</button>
         <button className="wa-btn" onClick={() => { if (confirm('입력한 내용을 모두 지울까요?')) { try { localStorage.removeItem(KEY) } catch { /* 저장소 접근 불가 시 화면 상태만 초기화 */ } setStore({}) } }}>초기화</button>
       </div>
     </div>
     <div className={`wa-slide${edit ? ' editing' : ''}`}>{slides[page]}</div>
-    <div className="wa-bar"><button className="wa-btn" onClick={() => go(page - 1)} disabled={page === 0}>← 이전</button>{edit && <small>편집 모드: 점선 칸을 클릭해 바로 수정하세요. 내용은 이 브라우저에 자동 저장됩니다.</small>}<button className="wa-btn" onClick={() => go(page + 1)} disabled={page === 4}>다음 →</button></div>
+    <div className="wa-bar"><button className="wa-btn" onClick={() => go(page - 1)} disabled={page === 0}>← 이전</button>{edit && <small>편집 모드: 점선 칸을 클릭해 바로 수정하세요. 내용은 이 브라우저에 자동 저장됩니다.</small>}<button className="wa-btn" onClick={() => go(page + 1)} disabled={page === slides.length - 1}>다음 →</button></div>
   </div></div>
 }
 

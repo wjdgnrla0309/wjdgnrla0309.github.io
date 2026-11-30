@@ -22,6 +22,17 @@
 .wa-type p{margin:0;font-size:1.05rem;font-weight:600;color:var(--text)}
 .wa-lc{width:100%;height:auto;max-height:440px;display:block}
 
+/* 나의 미래설계: 거꾸로 읽는 학기 타임라인 */
+.wa-tl{display:grid;gap:12px}
+.wa-tl-r{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:16px 20px;border:1px solid var(--line);border-left:4px solid var(--blue);background:var(--card)}
+.wa-tl-r.end{border-left-color:var(--orange)}
+.wa-tl-r>strong{color:var(--blue);font-size:1.05rem}
+.wa-tl-r.end>strong{color:var(--orange)}
+.wa-tl-r p{margin:0 0 6px;font-size:1rem}
+.wa-tl-r p b{color:var(--blue);margin-right:6px}
+.wa-plan td{text-align:left;vertical-align:top}
+@media(max-width:900px){.wa-tl-r{grid-template-columns:1fr}}
+
 .wa-slide > *,
 .wa-card,
 .wa-row > * {
