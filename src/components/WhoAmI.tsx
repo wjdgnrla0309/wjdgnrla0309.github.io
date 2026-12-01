@@ -1,4 +1,4 @@
-import { useEffect, useState, type ChangeEvent } from 'react'
+import { Fragment, useEffect, useState, type ChangeEvent } from 'react'
 import { futureSlides } from './futureDesign'
 const KEY = 'whoami-slides'
 type Store = Record<string, string>
@@ -34,22 +34,22 @@ export function WhoAmI({ onClose }: { onClose: () => void }) {
       {Head(1, "나는 누구인가?")}
       <h4>나를 한 문장으로 소개한다면</h4>
       <blockquote>{E("intro", '"직접 만들고 실험하며 배우는 기계자동차공학부 학생입니다. 차량 제작에 참여하며 배운 것을 실제로 적용해 보고, 열교환과 냉각을 공부하며 자동차 열관리에 대한 이해를 넓혀 가고 있습니다."')}</blockquote>
-      <div className="wa-grid3">{[1, 2, 3].map(i => <div key={i} className="wa-card"><b>키워드 {i}</b>{E(`kw${i}`, ["끈기", "성장", "긍정의 사고"][i - 1])}</div>)}</div>
+      <div className="wa-grid3 wa-kw">{[1, 2, 3].map(i => <div key={i} className="wa-card"><b>키워드 {i}</b>{E(`kw${i}`, ["끈기", "성장", "긍정의 사고"][i - 1])}</div>)}</div>
 
     </>,
     <>
-      {Head(2, "인생곡선")}
+      <h3 className="wa-sect">인생곡선</h3>
       <h4>0세부터 지금까지, 만족도가 높았던 때와 낮았던 때를 곡선으로 그립니다</h4>
       <div className="wa-curve">{store.curve ? Img("curve", "인생곡선") : <LifeCurve />}</div>
-      <p className="wa-hint">최고점·최저점에 짧은 이름표를 달아 주세요</p>
+      
       <div className="wa-grid2">
-        <div className="wa-card"><b>가장 좋았던 순간</b><p>{E("best1", "대학에 입학해 성적장학금을 받았을 때가 가장 행복했습니다. 재수와 군 복무를 거쳐 돌아왔는데, 그 노력이 결과로 확인되어 정말 뿌듯했습니다. 마음 편했던 중학교 시절도 행복한 기억으로 남아 있습니다.")}</p><p>그때 '내가 한 일'은? {E("best2", "수업에 빠지지 않고 참석했고, 모르는 내용은 끝까지 찾아보고 복습했습니다.")}</p></div>
-        <div className="wa-card"><b>가장 힘들었던 순간</b><p>{E("low1", "재수 결과가 만족스럽지 못한 상태에서 바로 군에 입대하게 되었을 때입니다.")}</p><p>그때 '내가 한 일'은? {E("low2", "인생의 가장 큰 걸림돌이었던 군대라는 큰 산을 먼저 넘는다는 것에 집중하면서 긍정적으로 생각하려고 노력했습니다. 군 복무 중에도 불만을 토로하기보다는 최대한 긍정적으로 생각하려고 노력했고, 결국 긍정의 사고를 얻게 되었습니다.")}</p></div>
+        <div className="wa-card wa-good"><b>가장 좋았던 순간</b><p>{E("best1", "대학에 입학해 성적장학금을 받았을 때가 가장 행복했습니다. 재수와 군 복무를 거쳐 돌아왔는데, 그 노력이 결과로 확인되어 정말 뿌듯했습니다. 마음 편했던 중학교 시절도 행복한 기억으로 남아 있습니다.")}</p><p>그때 '내가 한 일'은? {E("best2", "수업에 빠지지 않고 참석했고, 모르는 내용은 끝까지 찾아보고 복습했습니다.")}</p></div>
+        <div className="wa-card wa-low"><b>가장 힘들었던 순간</b><p>{E("low1", "재수 결과가 만족스럽지 못한 상태에서 바로 군에 입대하게 되었을 때입니다.")}</p><p>그때 '내가 한 일'은? {E("low2", "인생의 가장 큰 걸림돌이었던 군대라는 큰 산을 먼저 넘는다는 것에 집중하면서 긍정적으로 생각하려고 노력했습니다. 군 복무 중에도 불만을 토로하기보다는 최대한 긍정적으로 생각하려고 노력했고, 결국 긍정의 사고를 얻게 되었습니다.")}</p></div>
       </div>
-      <div className="wa-card"><b>여기서 찾은 가치어 3개</b>{E("values", "끈기, 성장, 긍정의 사고")}<p>→ 1장의 키워드와 연결</p></div>
+      <div className="wa-card wa-val"><b>여기서 찾은 가치어 3개</b>{E("values", "끈기, 성장, 긍정의 사고")}<p>→ 위 키워드와 연결</p></div>
     </>,
     <>
-      {Head(3, "직업 관련 검사 결과")}
+      <h3 className="wa-sect">직업 관련 검사 결과</h3>
       <div className="wa-grid2">
         <div className="wa-card"><b>흥미 육각형 · 검사일 2026.11.17</b><Hex /><div className="wa-type"><span>나의 유형</span><strong>RE형</strong><p>현실형(R) 73 + 진취형(E) 54</p></div></div>
         <div className="wa-card"><b>직업 흥미 유형별 점수</b>
@@ -67,11 +67,11 @@ export function WhoAmI({ onClose }: { onClose: () => void }) {
       </div>
     </>,
     <>
-      {Head(4, "나를 설명하는 다섯 가지")}
+      <h3 className="wa-sect">나를 설명하는 다섯 가지</h3>
       {[['meaning', '나에게 의미 있는 일', '성장>성취>협업 순으로 중요하게 생각합니다. 어제보다 나은 결과를 만들고 그것이 실제 성과로 확인될 때, 그리고 팀과 함께 해냈을 때 의미를 느낍니다.'], ['joy', '나에게 즐거움을 주는 일', '설계하고 실험하고 직접 만들어 보면서, 공학 문제가 눈에 보이는 결과로 이어질 때 즐거움을 느낍니다. 운동으로 땀을 흘리며 머리를 비우는 시간도 좋아합니다.'], ['skill', '내가 잘할 수 있는 일', '새로운 도구를 직접 써 보며 빠르게 익히는 편입니다. 헬스처럼 정한 일을 꾸준히 이어 가는 편이라, 팀에서 맡은 일도 끝까지 마무리합니다.'], ['hard', '내가 어려워하는 일', '처음부터 완벽하게 하려다 보면 시작이 늦어지는 점이 어렵습니다. 그래서 작게 먼저 만들어 보고, 팀원들의 피드백을 받아 고쳐 나가는 방식으로 보완하고 있습니다.'], ['moment', '가장 기억에 남는 순간', 'KUMA 포뮬러 차량이 트랙을 달리는 모습을 처음 보았을 때입니다. 도면과 자료로만 보던 것이 실제로 움직이는 것을 보며 공학의 보람을 느꼈습니다.']].map(([k, t, d]) => <div key={k} className="wa-row"><b>{t}</b>{E(k, d)}</div>)}
     </>,
     <>
-      {Head(5, "나를 보여주는 장면, 그리고 다음")}
+      <h3 className="wa-sect">나를 보여주는 장면, 그리고 다음</h3>
       <h4>나를 잘 설명해 주는 경험·활동 2~3개와, 지금 관심 있는 방향</h4>
       <div className="wa-grid3">{[1, 2, 3].map(i => <div key={i} className="wa-card">{(i <= 2 || edit || store[`ph${i}`]) && (i === 1 && !edit ? <a href="https://wjdgnrla0309.github.io/KUMA/" target="_blank" rel="noopener noreferrer" aria-label="KUMA 동아리 홈페이지로 이동">{Img("ph1", "사진 추가 (선택)", "/images/whoami/ph1.png")}</a> : Img(`ph${i}`, "사진 추가 (선택)", i === 1 ? "/images/whoami/ph1.png" : i === 2 ? "/images/whoami/kuma-team.jpg" : undefined))}<b>경험 {i}: {E(`ex${i}t`, ["바이브코딩으로 만든 KUMA 동아리 홈페이지", "2026 영암 트랙데이 (KUMA)", "재수·군 복무 후 성적장학금"][i - 1])}</b>{E(`ex${i}d`, ["AI와 함께 코딩하는 바이브코딩으로 KUMA 동아리 홈페이지를 만들었습니다. 코드를 모두 아는 것은 아니지만, 필요한 기능을 정하고 결과를 확인하며 고쳐 가는 과정에서 만들고 싶은 것을 실제로 구현해 내는 힘을 기를 수 있었습니다.", "KUMA 팀과 영암 트랙데이에 참가해 포뮬러 차량이 주행하는 모습을 직접 보았습니다. 설계가 실제 성능으로 이어지는 과정을 지켜보며, 차량을 하나의 시스템으로 이해하고 싶다는 마음이 더 커졌습니다.", "재수와 군 복무를 거쳐 대학에 돌아온 뒤 꾸준히 공부해 성적장학금을 받았습니다. 멀리 돌아왔지만 성취감을 느끼며 끝까지 해내는 힘이 생겼고, 긍정의 사고로 살아가려고 하는 점이 저의 가장 큰 강점이라고 생각합니다."][i - 1])}</div>)}</div>
       <div className="wa-grid3">
@@ -81,7 +81,7 @@ export function WhoAmI({ onClose }: { onClose: () => void }) {
       </div>
     </>,
   ]
-  const slides = part === 0 ? whoSlides : futureSlides(E, Head)
+  const slides = part === 0 ? [<>{whoSlides.map((x, i) => <Fragment key={i}>{x}</Fragment>)}</>] : futureSlides(E, Head)
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
     document.body.style.overflow = 'hidden'; window.addEventListener('keydown', k)
@@ -92,14 +92,14 @@ export function WhoAmI({ onClose }: { onClose: () => void }) {
     <div className="wa-top"><h2>진로설계</h2><button className="wa-btn" onClick={onClose} aria-label="닫기">✕ 닫기</button></div>
     <div className="wa-bar"><div>{['Who am I', '나의 미래설계'].map((n, i) => <button key={n} className={`wa-tab${i === part ? ' on' : ''}`} onClick={() => { setPart(i); setPage(0) }}>{n}</button>)}</div></div>
     <div className="wa-bar">
-      <div>{slides.map((_, i) => <button key={i} className={`wa-tab${i === page ? ' on' : ''}`} onClick={() => go(i)}>{i + 1}</button>)}</div>
+      <div>{slides.length > 1 && slides.map((_, i) => <button key={i} className={`wa-tab${i === page ? ' on' : ''}`} onClick={() => go(i)}>{i + 1}</button>)}</div>
       <div>
         <button className={`wa-btn${edit ? ' on' : ''}`} onClick={() => setEdit(v => !v)}>{edit ? '편집 완료' : '편집 모드'}</button>
         <button className="wa-btn" onClick={() => { if (confirm('입력한 내용을 모두 지울까요?')) { try { localStorage.removeItem(KEY) } catch { /* 저장소 접근 불가 시 화면 상태만 초기화 */ } setStore({}) } }}>초기화</button>
       </div>
     </div>
-    <div className={`wa-slide${edit ? ' editing' : ''}`}>{slides[page]}</div>
-    <div className="wa-bar"><button className="wa-btn" onClick={() => go(page - 1)} disabled={page === 0}>← 이전</button>{edit && <small>편집 모드: 점선 칸을 클릭해 바로 수정하세요. 내용은 이 브라우저에 자동 저장됩니다.</small>}<button className="wa-btn" onClick={() => go(page + 1)} disabled={page === slides.length - 1}>다음 →</button></div>
+    <div className={`wa-slide${edit ? ' editing' : ''}${part === 0 ? ' who' : ''}`}>{slides[page]}</div>
+    {edit && <div className="wa-bar"><small>편집 모드: 점선 칸을 클릭해 바로 수정하세요. 내용은 이 브라우저에 자동 저장됩니다.</small></div>}
   </div></div>
 }
 

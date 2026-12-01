@@ -38,13 +38,14 @@ const REQ: [string, string][] = [
 const TC: Record<string, string> = { 전공: '#4a9eff', KUMA: '#ff6b35', 연구실: '#8f6fd0', 영어: '#3dbfa0', 취업: '#aab4c2' }
 const TIME: [string, [string, number][]][] = [
   ['평소', [['전공', 4.5], ['KUMA', 1.5], ['연구실', 2.75], ['영어', 0.75], ['취업', 0.5]]],
+  ['방학', [['전공', 3], ['KUMA', 1.5], ['연구실', 2.5], ['영어', 1.5], ['취업', 1.5]]],
   ['시험 2주 전', [['전공', 8], ['KUMA', 0.25], ['연구실', 0.75], ['영어', 0.5], ['취업', 0.5]]],
 ]
 function TimeBar({ name, parts }: { name: string; parts: [string, number][] }) {
   return <div className="wa-tb">
     <b>{name}</b>
-    <div className="wa-tb-bar" role="img" aria-label={`${name}: ${parts.map(([k, v]) => `${k} ${v}`).join(', ')}`}>{parts.map(([k, v]) => <i key={k} style={{ flex: v, background: TC[k] }} />)}</div>
-    <p>{parts.map(([k, v]) => <span key={k}><u style={{ background: TC[k] }} />{k} {v}</span>)}</p>
+    <div className="wa-tb-bar" role="img" aria-label={`${name}: ${parts.map(([k, v]) => `${k} ${v * 10}%`).join(', ')}`}>{parts.map(([k, v]) => <i key={k} style={{ flex: v, background: TC[k] }} />)}</div>
+    <p>{parts.map(([k, v]) => <span key={k}><u style={{ background: TC[k] }} />{k} {v * 10}%</span>)}</p>
   </div>
 }
 

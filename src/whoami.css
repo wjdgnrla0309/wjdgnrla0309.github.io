@@ -167,3 +167,55 @@
 .wa-run li{position:relative;padding-left:20px;font-size:1.08rem;line-height:1.65;color:#f3f5f7}
 .wa-run li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:8px;background:#ff6b35;transform:rotate(45deg)}
 @media(max-width:900px){.wa-req>div{grid-template-columns:1fr;gap:2px}.wa-run{grid-template-columns:1fr}.wa-tb{grid-template-columns:1fr}.wa-tb>p{grid-column:1}}
+
+/* Who am I 다듬기: 미래설계와 같은 톤. 박스 카드 대신 윗선, 큰 문장, 열 그라데이션 */
+.wa-slide.who{position:relative;background:radial-gradient(900px 320px at 0 0,rgba(74,158,255,.10),transparent 70%),var(--bg2)}
+.wa-slide.who::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#4a9eff,#8f6fd0 55%,#ff6b35)}
+.wa-slide.who .wa-head h3{font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.wa-slide.who .wa-head p{color:#aab4c2;margin-top:6px}
+.wa-slide.who h4{display:flex;align-items:center;gap:14px;font-size:1rem;font-weight:700;color:#7db8ff;letter-spacing:0}
+.wa-slide.who h4::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#4a9eff,transparent)}
+.wa-slide.who blockquote{font-size:clamp(1.4rem,2.5vw,2rem);font-weight:700;line-height:1.55;letter-spacing:-.01em;padding:4px 0 4px 26px;border-left:4px solid;border-image:linear-gradient(#4a9eff,#ff6b35) 1}
+.wa-slide.who .wa-card{background:transparent;border:0;border-top:2px solid #4a9eff;padding:16px 0 4px;gap:10px}
+.wa-slide.who .wa-grid2>.wa-card:nth-child(even),.wa-slide.who .wa-grid3>.wa-card:nth-child(3n){border-top-color:#ff6b35}
+.wa-slide.who .wa-card>b{font-size:1rem;font-weight:700;color:#7db8ff}
+.wa-slide.who .wa-card p{color:#f3f5f7}
+.wa-slide.who .wa-kw .wa-card{border-top-width:3px;padding-top:18px}
+.wa-slide.who .wa-kw .wa-card>b{color:#aab4c2;font-weight:600;font-size:.95rem}
+.wa-slide.who .wa-kw .wa-card>.wa-ed{font-size:clamp(1.8rem,3.2vw,2.5rem);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.wa-slide.who .wa-good{border-top-color:#4a9eff}
+.wa-slide.who .wa-low{border-top-color:#ff6b35}
+.wa-slide.who .wa-low>b{color:#ff9466}
+.wa-slide.who .wa-val{border-top:0;padding:22px 26px;background:linear-gradient(90deg,rgba(74,158,255,.14),rgba(255,107,53,.14));border-left:4px solid;border-image:linear-gradient(#4a9eff,#ff6b35) 1}
+.wa-slide.who .wa-val>.wa-ed{font-size:1.6rem;font-weight:800;letter-spacing:-.02em}
+.wa-slide.who .wa-val p{color:#c9d1db;font-size:.95rem;margin:0}
+.wa-slide.who .wa-row{background:transparent;border:0;border-top:1px solid rgba(255,255,255,.14);padding:20px 4px;grid-template-columns:240px 1fr;align-items:baseline}
+.wa-slide.who .wa-row:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+.wa-slide.who .wa-row b{position:relative;padding-left:22px;font-size:1.15rem;font-weight:800;color:#f3f5f7}
+.wa-slide.who .wa-row b::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;background:#4a9eff;transform:rotate(45deg)}
+.wa-slide.who .wa-row:nth-of-type(even) b::before{background:#ff6b35}
+.wa-slide.who .wa-type{background:linear-gradient(90deg,rgba(74,158,255,.14),rgba(255,107,53,.12));border-color:#4a9eff}
+.wa-slide.who .wa-table td,.wa-slide.who .wa-table th{border-bottom-color:rgba(255,255,255,.14)}
+.wa-slide.who .wa-table th{color:#7db8ff;font-weight:700}
+.wa-slide.who details.wa-card{border-top-color:rgba(255,255,255,.25)}
+@media(max-width:900px){.wa-slide.who .wa-row{grid-template-columns:1fr}}
+
+/* Who am I 한 페이지: 장 구분 제목 */
+.wa-slide.who .wa-sect{margin:34px 0 0;padding-top:26px;border-top:1px solid rgba(255,255,255,.16);font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;letter-spacing:-.02em;line-height:1.2}
+
+/* 글씨 크기 정리: 본문 1.05 · 라벨 1 · 보조 .9 (이보다 작게 쓰지 않음) / 제목은 한 단계씩 */
+.wa-overlay .wa-slide .wa-head h3{font-size:clamp(2rem,3.4vw,2.5rem)}
+.wa-overlay .wa-slide .wa-sect{font-size:1.7rem}
+.wa-overlay .wa-slide h4,.wa-overlay .wa-slide h4.wa-sec{font-size:1rem}
+.wa-overlay .wa-slide .wa-card>b,.wa-overlay .wa-slide .wa-sem-b p b,.wa-overlay .wa-slide .wa-req b,.wa-overlay .wa-slide .wa-run>div>b,.wa-overlay .wa-slide .wa-goal b,.wa-overlay .wa-slide .wa-table th,.wa-overlay .wa-slide .wa-vac strong,.wa-overlay .wa-slide .wa-sem-b>strong{font-size:1rem}
+.wa-overlay .wa-slide .wa-card p,.wa-overlay .wa-slide .wa-card>.wa-ed,.wa-overlay .wa-slide .wa-row>.wa-ed,.wa-overlay .wa-slide .wa-sem-b p,.wa-overlay .wa-slide .wa-vac span,.wa-overlay .wa-slide .wa-req span,.wa-overlay .wa-slide .wa-run li,.wa-overlay .wa-slide .wa-table td,.wa-overlay .wa-slide .wa-goal p{font-size:1.05rem}
+.wa-overlay .wa-slide .wa-hint,.wa-overlay .wa-slide .wa-tb>p,.wa-overlay .wa-slide .wa-rest,.wa-overlay .wa-slide .wa-rest summary,.wa-overlay .wa-slide .wa-val p{font-size:.9rem}
+.wa-overlay .wa-slide .wa-row b{font-size:1.05rem}
+.wa-overlay .wa-slide blockquote{font-size:clamp(1.3rem,2.2vw,1.7rem)}
+.wa-overlay .wa-slide .wa-goal .wa-goal-job{font-size:clamp(1.6rem,2.8vw,2.1rem)}
+.wa-overlay .wa-slide .wa-sem-n{font-size:3rem}
+.wa-overlay .wa-slide .wa-sem.end .wa-sem-n{font-size:2.4rem}
+.wa-overlay .wa-slide .wa-kw .wa-card>.wa-ed{font-size:2rem}
+.wa-overlay .wa-slide .wa-val>.wa-ed{font-size:1.5rem}
+.wa-overlay .wa-slide .wa-code{font-size:2.6rem}
+.wa-overlay .wa-slide .wa-type strong{font-size:3rem}
