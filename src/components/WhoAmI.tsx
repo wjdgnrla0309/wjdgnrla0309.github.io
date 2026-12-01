@@ -88,8 +88,8 @@ export function WhoAmI({ onClose }: { onClose: () => void }) {
     return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', k) }
   }, [onClose])
   const go = (n: number) => setPage(Math.min(slides.length - 1, Math.max(0, n)))
-  return <div className="wa-overlay" role="dialog" aria-modal="true" aria-label="콜라주"><div className="wa-panel">
-    <div className="wa-top"><h2>콜라주</h2><button className="wa-btn" onClick={onClose} aria-label="닫기">✕ 닫기</button></div>
+  return <div className="wa-overlay" role="dialog" aria-modal="true" aria-label="진로설계"><div className="wa-panel">
+    <div className="wa-top"><h2>진로설계</h2><button className="wa-btn" onClick={onClose} aria-label="닫기">✕ 닫기</button></div>
     <div className="wa-bar"><div>{['Who am I', '나의 미래설계'].map((n, i) => <button key={n} className={`wa-tab${i === part ? ' on' : ''}`} onClick={() => { setPart(i); setPage(0) }}>{n}</button>)}</div></div>
     <div className="wa-bar">
       <div>{slides.map((_, i) => <button key={i} className={`wa-tab${i === page ? ' on' : ''}`} onClick={() => go(i)}>{i + 1}</button>)}</div>
