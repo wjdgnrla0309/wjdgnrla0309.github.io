@@ -1,32 +1,32 @@
-# React + TypeScript + Vite
+# 김정후 개인 홈페이지
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+공주대학교 기계자동차공학부 김정후의 포트폴리오 사이트입니다. 소개, 학력, 경력, 연구, 프로젝트, 기술, 진로설계를 한 페이지에 모았습니다.
 
-Currently, two official plugins are available:
+- 주소: https://wjdgnrla0309.github.io
+- 기술 스택: React 19, TypeScript, Vite, framer-motion, lucide-react
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 구성
 
-## React Compiler
+| 위치 | 내용 |
+| --- | --- |
+| `src/components/` | 화면 구성 요소 (Hero, About, Education, Experience, Research, Projects, Skills, Contact, WhoAmI 등) |
+| `src/components/futureDesign.tsx` | 진로설계(나의 미래설계) 타임라인 |
+| `src/data/` | 프로젝트·경력 등 표시 데이터 |
+| `src/LanguageContext.tsx` | 한국어/영어 전환 |
+| `index.html`, `assets/` | 배포용 정적 빌드 결과 (`npm run build`가 생성) |
+| `index.vite.html` | 개발 서버 진입 파일 |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 실행과 배포
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npx vite          # 로컬 개발: http://localhost:5173/index.vite.html
+npm run build     # 타입 검사 + 빌드 + 결과를 저장소 루트로 복사
+npm run lint
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+배포는 `npm run build` 후 변경 파일을 커밋하여 `main` 브랜치에 푸시하면 GitHub Pages에 반영됩니다.
+
+## 참고
+
+- Who am I·진로설계 페이지의 편집 내용은 각 브라우저의 localStorage(`whoami-slides`)에만 저장됩니다. 모든 방문자에게 반영하려면 소스의 기본값을 수정한 뒤 재배포해야 합니다.
