@@ -1,14 +1,17 @@
 <div align="center">
 
-<img src="public/images/readme/banner.svg" alt="KIM JEONGHU — Mechanical Engineering Portfolio" width="100%"/>
+<a href="https://wjdgnrla0309.github.io"><img src="public/images/readme/banner.svg" alt="KIM JEONGHU — Mechanical Engineering Portfolio" width="100%"/></a>
 
-### 열관리를 향한 도전 — 공주대학교 기계자동차공학부 김정후 포트폴리오
+## 🔗 [**wjdgnrla0309.github.io**](https://wjdgnrla0309.github.io)
 
-[![Live](https://img.shields.io/badge/LIVE-wjdgnrla0309.github.io-4a9eff?style=for-the-badge&labelColor=080a0d)](https://wjdgnrla0309.github.io)
+[![사이트 바로가기](https://img.shields.io/badge/▶_사이트_바로가기-CLICK_HERE-ff6b35?style=for-the-badge&labelColor=080a0d)](https://wjdgnrla0309.github.io)
+
 ![React](https://img.shields.io/badge/React_19-4a9eff?style=flat-square&logo=react&logoColor=white&labelColor=0f1319)
 ![TypeScript](https://img.shields.io/badge/TypeScript-4a9eff?style=flat-square&logo=typescript&logoColor=white&labelColor=0f1319)
 ![Vite](https://img.shields.io/badge/Vite-ff6b35?style=flat-square&logo=vite&logoColor=white&labelColor=0f1319)
 ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-ff6b35?style=flat-square&logo=github&logoColor=white&labelColor=0f1319)
+
+**한국어** · [English](#english)
 
 </div>
 
@@ -16,34 +19,30 @@
 
 ## 📌 소개
 
-소개 · 학력 · 경력 · 연구 · 프로젝트 · 기술 · 진로설계를 **한 페이지**에 모은 포트폴리오 사이트입니다. 한국어/영어 전환을 지원합니다.
+공주대학교 기계자동차공학부 김정후의 포트폴리오 사이트입니다. 소개 · 학력 · 경력 · 연구 · 프로젝트 · 기술 · 진로설계를 **한 페이지**에 모았고, 한국어/영어 전환을 지원합니다.
 
-**프로젝트 섹션:** KUMA Formula Student · KUMA 팀 웹사이트 · 열교환기·배터리 냉각 · Auto Journal 기고 · 달착륙선 낙하 시험(창의적공학설계)
-
-## 🗂 구성
-
-| 위치 | 내용 |
-| --- | --- |
-| `src/components/` | 화면 구성 요소 (Hero, About, Education, Experience, Research, Projects, Skills, Contact, WhoAmI 등) |
-| `src/components/futureDesign.tsx` | 진로설계(나의 미래설계) 타임라인 |
-| `src/data/` | 프로젝트·경력 등 표시 데이터 |
-| `src/LanguageContext.tsx` | 한국어/영어 전환 |
-| `index.html`, `assets/` | 배포용 정적 빌드 결과 (`npm run build`가 생성) |
-| `index.vite.html` | 개발 서버 진입 파일 |
-
-## 🚀 실행과 배포
-
-```bash
-npm install
-npx vite          # 로컬 개발: http://localhost:5173/index.vite.html
-npm run build     # 타입 검사 + 빌드 + 결과를 저장소 루트로 복사
-npm run lint
-```
-
-`npm run build` 후 변경 파일을 커밋해 `main`에 푸시하면 GitHub Pages에 반영됩니다.
+**프로젝트:** KUMA Formula Student · KUMA 팀 웹사이트 · 열교환기·배터리 냉각 · Auto Journal 기고 · 달착륙선 낙하 시험(창의적공학설계)
 
 ## 📝 참고
 
-- Who am I·진로설계 페이지의 편집 내용은 각 브라우저의 localStorage(`whoami-slides`)에만 저장됩니다. 모든 방문자에게 반영하려면 소스의 기본값을 수정한 뒤 재배포해야 합니다.
+- 사이트 상단 메뉴의 **EN / 한국어** 버튼으로 언어를 바꿀 수 있습니다.
+- 자료: [이력서(PDF)](https://wjdgnrla0309.github.io/resume.pdf) · [달착륙선 과제 요약보고서(PDF)](https://wjdgnrla0309.github.io/files/ced2-lunar-lander-summary.pdf)
+- 진로설계 페이지에서 편집한 내용은 방문자 본인의 브라우저에만 저장되며, 다른 방문자에게는 보이지 않습니다.
+
+---
+
+<a id="english"></a>
+
+## 📌 About
+
+Portfolio site of Kim Jeonghu, School of Mechanical & Automotive Engineering, Kongju National University. Profile, education, experience, research, projects, skills and career design are gathered on **one page**, with a Korean/English toggle.
+
+**Projects:** KUMA Formula Student · KUMA team website · Heat exchangers & battery cooling · Auto Journal article · Lunar lander drop challenge (Creative Engineering Design)
+
+## 📝 Notes
+
+- Use the **EN / 한국어** button in the site's top menu to switch language.
+- Materials: [Résumé (PDF)](https://wjdgnrla0309.github.io/resume.pdf) · [Lunar lander project summary (PDF, Korean)](https://wjdgnrla0309.github.io/files/ced2-lunar-lander-summary.pdf)
+- Edits made on the career-design page are stored only in the visitor's own browser and are not shown to other visitors.
 
 <div align="center"><sub>© 2026 · Designed &amp; built by Kim Jeonghu</sub></div>
