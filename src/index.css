@@ -109,3 +109,5 @@ button.technical-article-preview{padding:0;background:var(--bg2);text-align:left
 .about-layout{margin-left:0}
 .timeline{grid-template-columns:150px 1fr}
 @media(max-width:900px){.timeline{grid-template-columns:1fr}}
+
+.project-card>button{min-height:220px}.project-visual{height:220px;min-height:0;align-self:start}.technical-article.project-card{display:block;margin:0;padding:0;border:0;background:none}
