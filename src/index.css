@@ -113,3 +113,4 @@ button.technical-article-preview{padding:0;background:var(--bg2);text-align:left
 .project-card>button{min-height:220px}.project-visual{height:220px;min-height:0;align-self:start}.technical-article.project-card{display:block;margin:0;padding:0;border:0;background:none}
 
 html{font-size:112.5%}
+.technical-article .project-visual img,.project-visual img[src*="ced2"]{object-position:top}
