@@ -114,3 +114,5 @@ button.technical-article-preview{padding:0;background:var(--bg2);text-align:left
 
 html{font-size:112.5%}
 .technical-article .project-visual img,.project-visual img[src*="ced2"]{object-position:top}
+
+.project-kind{margin-top:16px;padding-bottom:10px;border-bottom:1px solid var(--line);font:600 0.9rem 'Inter','Wanted Sans Variable','Noto Sans KR',sans-serif;letter-spacing:.09em;color:var(--blue)}
