@@ -120,7 +120,7 @@ html{font-size:112.5%}
 .project-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
 .project-grid>.technical-article{grid-column:1/-1}
 .project-grid .project-card:not(.technical-article)>button{display:flex;flex-direction:column;height:100%;min-height:0;border-radius:14px}
-.project-grid .project-card:not(.technical-article) .project-visual{min-height:0;height:190px;flex:none}
+.project-grid .project-card:not(.technical-article) .project-visual{min-height:0;height:190px;flex:none;align-self:stretch;width:100%}
 .project-grid .project-card:not(.technical-article) .project-content{padding:22px 24px 24px;flex:1}
 .project-grid .project-card:not(.technical-article) .project-content h3{font-size:1.35rem;margin:10px 0}
 .project-grid .project-card:not(.technical-article) .project-content>p:not(.project-category){display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;line-height:1.65}
