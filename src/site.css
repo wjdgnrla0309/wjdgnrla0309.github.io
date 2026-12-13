@@ -46,7 +46,8 @@
 .project-group{display:grid;grid-template-columns:170px minmax(0,1fr);gap:0 40px;margin-top:48px;padding-top:16px;border-top:1px solid var(--text)}
 .project-group:first-of-type{margin-top:0}
 .project-kind{margin:0;padding:0;border:0;font-size:1.15rem}
-.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}
+.project-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
+@media(max-width:1200px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .contact-section{padding:64px 0}
 @media(max-width:1000px){.project-group{grid-template-columns:1fr;gap:20px}.focus-list{grid-template-columns:1fr}.about-layout{grid-template-columns:1fr}}
 /* 애니메이션(애플 제품 페이지식): 느리고 부드러운 감속, 스크롤에 묶인 확대·차오름. 디자인은 그대로 */
@@ -73,10 +74,6 @@
   @keyframes settle{from{transform:scale(1.25)}to{transform:scale(1)}}
 }
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*,*::before,*::after{animation:none!important}}
-/* 카드가 하나뿐인 프로젝트 묶음: 빈 오른쪽 칸 대신 사진|설명을 나란히 (위 2열과 같은 칸 폭) */
-.project-grid:has(>:only-child){grid-template-columns:1fr}
-.project-grid>:only-child .project-card>button{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}
-.project-grid>:only-child .project-card .project-visual{margin:0}
 /* 경험: 항목이 하나라 세로선 타임라인 대신 기간 한 줄 + 설명|세부 2열. shortcut: 항목이 늘면 타임라인 틀로 되돌릴 것 */
 .timeline{display:block}
 .timeline-year{margin-bottom:12px}
@@ -84,8 +81,6 @@
 .timeline-content>*{grid-column:1}
 .timeline-content>.experience-detail{grid-column:2;grid-row:1/span 3;margin-top:0}
 @media(max-width:1000px){
- .project-grid>:only-child .project-card>button{grid-template-columns:1fr;gap:0}
- .project-grid>:only-child .project-card .project-visual{margin:0 0 20px}
  .timeline-content{grid-template-columns:1fr}
  .timeline-content>.experience-detail{grid-column:1;grid-row:auto;margin-top:28px}
 }
@@ -200,7 +195,6 @@ h3{letter-spacing:-.01em}
 .project-grid .project-content h3{font-size:1.12rem;margin-bottom:6px}
 .project-grid .project-content>p:not(.project-category){font-size:.88rem;line-height:1.65}
 .project-grid .project-meta{font-size:.78rem;margin-top:8px}
-.project-grid>:only-child .project-card>button{gap:28px}
 @media(max-width:1000px){.project-group{grid-template-columns:1fr;gap:14px}}
 /* 위 축소 보정: 분류 칸 폭 복원, 사진 16:9로 낮게, 카드 글자는 기존 규칙보다 강하게 */
 .project-group{grid-template-columns:170px minmax(0,1fr);gap:0 36px}
@@ -213,11 +207,3 @@ h3{letter-spacing:-.01em}
 @media(max-width:1000px){.project-group{grid-template-columns:1fr}}
 /* 사진 출처: 사진 위에 겹치지 않게 사진 바로 아래 작은 줄로 */
 .project-grid .photo-credit{position:static;display:block;margin:-8px 0 12px;padding:0;background:none;font-size:.7rem;line-height:1.4;color:var(--muted)}
-.project-grid>:only-child .project-card>button{grid-template-rows:auto 1fr}
-.project-grid>:only-child .project-visual{grid-column:1;grid-row:1}
-.project-grid>:only-child .photo-credit{grid-column:1;grid-row:2;margin:8px 0 0}
-.project-grid>:only-child .project-content{grid-column:2;grid-row:1/span 2}
-@media(max-width:1000px){.project-grid>:only-child .project-visual,.project-grid>:only-child .photo-credit,.project-grid>:only-child .project-content{grid-column:1;grid-row:auto}.project-grid>:only-child .photo-credit{margin:-8px 0 12px}}
-.project-grid>:only-child .project-card>button{grid-template-rows:auto auto;align-content:start}
-.project-grid>:only-child .project-card .project-visual{margin:0}
-.project-grid>:only-child .project-card>button{row-gap:0}

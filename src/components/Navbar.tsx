@@ -14,7 +14,7 @@ export function Navbar({ activeSection, onOpenWho }: { activeSection: string; on
     <div>
       <img className="rail-photo" src="/profile.jpg" alt={ko ? '김정후 프로필 사진' : 'Kim Jeonghu'} />
       <p className="rail-name">{ko ? '김정후' : 'Kim Jeonghu'}</p>
-      <p className="rail-role">{ko ? '기계공학, 열관리를 향한 도전' : 'Mechanical engineering, growing into thermal management'}</p>
+      <p className="rail-role">{ko ? '열관리를 공부하는 기계공학도' : 'Mechanical engineering student focused on thermal management'}</p>
       {/* 학교와 연구실을 줄로 나눠, 줄 끝에 '·'가 남지 않게 */}
       <p className="rail-meta">{ko ? <>공주대학교 기계공학전공<br />Thermal & Energy Solutions Laboratory 학부연구생</> : <>Kongju National University<br />Undergraduate researcher, Thermal & Energy Solutions Laboratory</>}</p>
       <p className="rail-tags">{tags.flatMap((t, i) => i ? [', ', <span key={t}>{t}</span>] : [<span key={t}>{t}</span>])}</p>
