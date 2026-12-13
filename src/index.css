@@ -140,8 +140,8 @@ html{font-size:112.5%}
 .project-grid .project-card>button{border:0;background:transparent;border-radius:0;height:auto}
 .project-grid .project-card>button:hover{border-color:transparent}
 .project-grid .project-card .project-visual{height:230px;border-radius:2px;background:#10151c}
-.project-grid .project-card .project-visual img{filter:grayscale(.9) contrast(1.05);transition:filter .5s}
-.project-grid .project-card>button:hover .project-visual img,.project-grid .project-card>button:focus-visible .project-visual img{filter:none;transform:none}
+.project-grid .project-card .project-visual img{filter:none}
+.project-grid .project-card>button:hover .project-visual img{transform:none}
 .project-grid .project-visual>span{display:none}
 .project-grid .project-card .project-content{padding:16px 0 0;margin-top:0;border-top:1px solid var(--line);transition:border-color .3s}
 .project-grid .project-card>button:hover .project-content{border-top-color:var(--blue)}
