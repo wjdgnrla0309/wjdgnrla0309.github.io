@@ -4,10 +4,10 @@
 
 ## [wjdgnrla0309.github.io](https://wjdgnrla0309.github.io)
 
-![React](https://img.shields.io/badge/React_19-4a9eff?style=flat-square&logo=react&logoColor=white&labelColor=0f1319)
-![TypeScript](https://img.shields.io/badge/TypeScript-4a9eff?style=flat-square&logo=typescript&logoColor=white&labelColor=0f1319)
-![Vite](https://img.shields.io/badge/Vite-ff6b35?style=flat-square&logo=vite&logoColor=white&labelColor=0f1319)
-![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-ff6b35?style=flat-square&logo=github&logoColor=white&labelColor=0f1319)
+![React](https://img.shields.io/badge/React_19-1f5fa8?style=flat-square&logo=react&logoColor=white&labelColor=0e1a2b)
+![TypeScript](https://img.shields.io/badge/TypeScript-1f5fa8?style=flat-square&logo=typescript&logoColor=white&labelColor=0e1a2b)
+![Vite](https://img.shields.io/badge/Vite-e0531f?style=flat-square&logo=vite&logoColor=white&labelColor=0e1a2b)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-e0531f?style=flat-square&logo=github&logoColor=white&labelColor=0e1a2b)
 
 **한국어** · [English](#english)
 
