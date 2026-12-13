@@ -1,4 +1,4 @@
-import { Download, GitBranch } from 'lucide-react'
+import { Download, GitBranch, Mail } from 'lucide-react'
 import { useLanguage } from '../LanguageContext'
 const navItems = { ko: [['소개','about'],['연구','research'],['경험','experience'],['프로젝트','projects'],['진로설계','whoami'],['연락처','contact']], en: [['About','about'],['Research','research'],['Experience','experience'],['Projects','projects'],['Career design','whoami'],['Contact','contact']] } as const
 const tags = ['Thermal management', 'Heat exchanger', 'Automotive', 'HVAC · heat pump', 'Data center', 'MATLAB']
@@ -24,6 +24,7 @@ export function Navbar({ activeSection, onOpenWho }: { activeSection: string; on
     </nav>
     <div className="rail-foot">
       <a href="https://github.com/wjdgnrla0309" target="_blank" rel="noreferrer"><GitBranch size={16} />GitHub</a>
-      <a href="/resume.pdf" download><Download size={16} />{ko ? '이력서' : 'Resume'}</a>    </div>
+      <a href="/resume.pdf" download><Download size={16} />{ko ? '이력서' : 'Resume'}</a>
+      <a href="mailto:wjdgnrla0309@gmail.com"><Mail size={16} />wjdgnrla0309@gmail.com</a>    </div>
   </aside>
 }
