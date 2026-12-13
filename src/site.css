@@ -95,3 +95,68 @@
  .system-map i{flex:none;width:1px;height:22px;min-width:0;margin:8px 0 8px 14px}
  .system-map i:after{right:auto;top:auto;bottom:0;left:-3px;border-left:3px solid transparent;border-right:3px solid transparent;border-top:6px solid currentColor;border-bottom:0}
 }
+/* 2차: 인쇄물 느낌 걷어내기 — 질감 제거, 글자 대비·굵기 상향, 열(파랑→주황) 그라데이션을 움직이는 요소에만 */
+:root{--bg:#f6f7f8;--text:#121417;--muted:#474c52;--line:rgba(18,20,23,.14);--blue:#1f5fa8;--orange:#e0531f;--thermal:linear-gradient(90deg,#1f5fa8,#7b4fb0 55%,#e0531f)}
+body{background:var(--bg)}
+body::after{display:none}
+.rail{background:#eef1f4}
+.rail-name{font-weight:700;letter-spacing:-.04em}
+.rail-role{font-weight:600;color:var(--text)}
+.rail-tags,.project-grid .project-meta{color:var(--blue);font-weight:500}
+.hero-copy h1,.section-heading h2,.contact-section h2{font-weight:600;letter-spacing:-.035em}
+.content .eyebrow{color:var(--blue);font-weight:600}
+dd{font-weight:600}
+.project-grid .project-category{color:var(--muted)}
+/* 언어 스위치: 왼쪽 칸 오른쪽 위에 고정, 두 글자 폭 고정이라 언어를 바꿔도 위치 불변 */
+.lang-switch{position:absolute;top:48px;right:40px;z-index:2;display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:#fff}
+.lang-switch button{border:0;background:none;padding:5px 11px;border-radius:999px;font-size:.78rem;font-weight:600;color:var(--muted);transition:background .35s var(--ease-out),color .35s}
+.lang-switch button[aria-pressed=true]{background:var(--text);color:#fff}
+.lang-switch button[aria-pressed=false]:hover{color:var(--blue)}
+/* 메뉴: 스크롤에 따라 파랑→주황으로 차오르는 온도계 선 */
+.rail nav{position:relative}
+.rail nav::after{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(#1f5fa8,#7b4fb0 55%,#e0531f);transform-origin:top;transform:scaleY(.04)}
+.rail-link{position:relative;transition:color .3s,transform .5s var(--ease-out)}
+.rail-link.active{font-weight:600;color:var(--text);transform:translateX(6px)}
+.rail-link:hover{color:var(--blue)}
+@supports (animation-timeline:scroll()){
+ .rail nav::after{animation:gaugeY linear both;animation-timeline:scroll(root)}
+ @keyframes gaugeY{from{transform:scaleY(.04)}to{transform:scaleY(1)}}
+}
+/* 흐름도: 냉각수가 화살표 방향으로 흐르는 점선 */
+.system-map span{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:600;color:var(--text)}
+.system-map i{height:2px;background:repeating-linear-gradient(90deg,currentColor 0 8px,transparent 8px 14px);background-size:14px 2px;animation:flowX .9s linear infinite}
+@keyframes flowX{to{background-position:14px 0}}
+/* 연구 항목: 나타날 때 열 그라데이션 밑줄이 그어짐 */
+.focus-row{position:relative}
+.focus-row::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--thermal);transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease-out) calc(var(--d,0s) + .25s)}
+.focus-row.in::after{transform:scaleX(1)}
+.focus-row:hover h3{color:var(--blue)}
+.focus-row h3{transition:color .3s}
+/* 프로젝트 카드: 떠오르고 사진 색이 살아남 */
+.project-grid .project-card>button{transition:transform .6s var(--ease-out)}
+.project-grid .project-card .project-visual{border-radius:10px;transition:box-shadow .6s var(--ease-out),border-color .3s}
+.project-grid .project-card .project-visual img{filter:none}
+.project-grid .project-card>button:hover{transform:translateY(-6px)}
+.project-grid .project-card>button:hover .project-visual{box-shadow:0 22px 40px -22px rgba(31,95,168,.45);border-color:rgba(31,95,168,.35)}
+.project-grid .project-card>button:hover h3{color:var(--blue)}
+.project-group{border-top:2px solid;border-image:var(--thermal) 1}
+/* 경험 세부 상단선, 연락처 버튼 */
+.contact-links a{border-radius:999px;transition:border-color .3s,color .3s,transform .5s var(--ease-out)}
+.contact-links a:hover{transform:translateY(-3px);border-color:var(--orange);color:var(--orange)}
+@media(max-width:1000px){
+ .rail{position:relative}
+ .lang-switch{top:40px;right:24px}
+ .rail nav::after{display:none}
+ .rail-link.active{transform:none}
+ .dossier::before{content:'';position:fixed;inset:0 0 auto;height:3px;z-index:60;background:var(--thermal);transform-origin:left;transform:scaleX(0)}
+ @supports (animation-timeline:scroll()){.dossier::before{animation:gaugeX linear both;animation-timeline:scroll(root)}}
+ @keyframes gaugeX{to{transform:scaleX(1)}}
+}
+@media(max-width:600px){.system-map i{width:2px;height:22px;background:repeating-linear-gradient(180deg,currentColor 0 8px,transparent 8px 14px);background-size:2px 14px;animation-name:flowY}@keyframes flowY{to{background-position:0 14px}}}
+@media(prefers-reduced-motion:reduce){.focus-row::after{transform:scaleX(1);transition:none}}
+/* 메뉴 세로선은 항목별 테두리가 아니라 메뉴 전체에 깔린 한 줄(온도계 바탕) */
+@media(min-width:1001px){
+ .rail-link,.rail-link:hover,.rail-link.active{border-left:0}
+ .rail nav::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--line)}
+ .rail nav::after{z-index:1}
+}

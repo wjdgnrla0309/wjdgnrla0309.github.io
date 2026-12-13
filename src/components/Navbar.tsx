@@ -7,6 +7,10 @@ export function Navbar({ activeSection, onOpenWho }: { activeSection: string; on
   const ko = language === 'ko'
   const go = (id: string) => id === 'whoami' ? onOpenWho() : document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   return <aside className="rail">
+    <div className="lang-switch" role="group" aria-label={ko ? '언어 선택' : 'Language'}>
+      <button aria-pressed={ko} onClick={() => !ko && toggleLanguage()}>KO</button>
+      <button aria-pressed={!ko} onClick={() => ko && toggleLanguage()}>EN</button>
+    </div>
     <div>
       <img className="rail-photo" src="/profile.jpg" alt={ko ? '김정후 프로필 사진' : 'Kim Jeonghu'} />
       <p className="rail-name">{ko ? '김정후' : 'Kim Jeonghu'}</p>
@@ -19,8 +23,6 @@ export function Navbar({ activeSection, onOpenWho }: { activeSection: string; on
     </nav>
     <div className="rail-foot">
       <a href="https://github.com/wjdgnrla0309" target="_blank" rel="noreferrer"><GitBranch size={16} />GitHub</a>
-      <a href="/resume.pdf" download><Download size={16} />{ko ? '이력서' : 'Resume'}</a>
-      <button onClick={toggleLanguage} aria-label={ko ? '영어로 보기' : 'View in Korean'}>{ko ? 'English' : '한국어'}</button>
-    </div>
+      <a href="/resume.pdf" download><Download size={16} />{ko ? '이력서' : 'Resume'}</a>    </div>
   </aside>
 }
