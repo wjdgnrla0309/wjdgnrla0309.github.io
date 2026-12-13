@@ -1,2 +1,0 @@
-export type SkillGroup={title:string;items:string[]}
-export const skillGroups:SkillGroup[]=[{title:'ENGINEERING',items:['Heat Transfer','Thermodynamics','Fluid Mechanics','Solid Mechanics','Vehicle Dynamics','Engineering Design']},{title:'COMPUTATION / DEVELOPMENT',items:['MATLAB','Arduino / C','HTML','CSS','JavaScript','React','TypeScript']},{title:'TOOLS',items:['Git','GitHub','VS Code','Arduino']},{title:'RESEARCH',items:['Literature Review','Experimental Planning','Data Analysis','Prototype Development']}]
