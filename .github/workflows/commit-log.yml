@@ -1,0 +1,14 @@
+name: 수정 내용
+# Actions 목록에 커밋 제목을 보여 주기 위한 기록용 작업(배포와 무관)
+on:
+  push:
+    branches: [main]
+run-name: ${{ github.event.head_commit.message }}
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 수정 내용 출력
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: echo "$MSG"
