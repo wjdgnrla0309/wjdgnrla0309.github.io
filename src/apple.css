@@ -159,8 +159,11 @@ ul{list-style:none}
   body{font-size:16px}
   .hero,.section-block,.contact-section{padding-top:80px;padding-bottom:80px}
   .hero{padding-bottom:0}
-  .gnav-brand,.gnav-lang{flex:none}
-  .gnav-links{gap:18px}
+  /* 좁은 화면에서는 이름을 숨겨 메뉴 6개가 한 줄에 다 들어가게 함(맨 위 이동은 우측 하단 버튼) */
+  .gnav-brand{display:none}
+  .gnav-lang{flex:none}
+  .gnav-inner{gap:12px}
+  .gnav-links{gap:14px;margin:0}
   .about-layout,.timeline,.focus-list,.project-grid,.modal-content{grid-template-columns:1fr}
   .about-layout{gap:48px}
   .hero-profile{max-width:280px}
