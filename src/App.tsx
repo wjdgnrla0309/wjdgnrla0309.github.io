@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { ArrowUp } from 'lucide-react'
 import { Navbar } from './components/Navbar'
-import { Hero } from './components/Hero'
 import { About } from './components/About'
 import { Research } from './components/Research'
 import { Experience } from './components/Experience'
@@ -10,7 +9,8 @@ import { WhoAmI } from './components/WhoAmI'
 import './whoami.css'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
-import './apple.css'
+import './App.css'
+import './site.css'
 import { LanguageProvider } from './LanguageContext'
 
 const sections = ['about', 'research', 'experience', 'projects', 'contact']
@@ -36,5 +36,5 @@ export default function App() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => { observer.disconnect(); window.removeEventListener('scroll', onScroll) }
   }, [])
-  return <LanguageProvider><div className="page"><Navbar activeSection={activeSection} onOpenWho={() => setShowWho(true)} /><main><Hero /><About /><Research /><Experience /><Projects /><Contact /></main><Footer /><button className={`scroll-top ${showTop ? 'visible' : ''}`} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="맨 위로 이동"><ArrowUp size={18} /></button>{showWho && <WhoAmI onClose={() => setShowWho(false)} />}</div></LanguageProvider>
+  return <LanguageProvider><div className="dossier"><Navbar activeSection={activeSection} onOpenWho={() => setShowWho(true)} /><div className="content"><main><About /><Research /><Experience /><Projects /><Contact /></main><Footer /></div><button className={`scroll-top ${showTop ? 'visible' : ''}`} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="맨 위로 이동"><ArrowUp size={18} /></button>{showWho && <WhoAmI onClose={() => setShowWho(false)} />}</div></LanguageProvider>
 }

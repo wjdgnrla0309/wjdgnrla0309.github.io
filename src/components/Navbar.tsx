@@ -1,18 +1,26 @@
+import { Download, GitBranch } from 'lucide-react'
 import { useLanguage } from '../LanguageContext'
 const navItems = { ko: [['소개','about'],['연구','research'],['경험','experience'],['프로젝트','projects'],['진로설계','whoami'],['연락처','contact']], en: [['About','about'],['Research','research'],['Experience','experience'],['Projects','projects'],['Career design','whoami'],['Contact','contact']] } as const
+const tags = ['Thermal management', 'Heat exchanger', 'Automotive', 'HVAC · heat pump', 'Data center', 'MATLAB']
 export function Navbar({ activeSection, onOpenWho }: { activeSection: string; onOpenWho: () => void }) {
   const { language, toggleLanguage } = useLanguage()
   const ko = language === 'ko'
-  const go = (id: string) => {
-    if (id === 'whoami') return onOpenWho()
-    const el = document.getElementById(id)
-    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 44, behavior: 'smooth' })
-  }
-  return <header className="gnav">
-    <nav className="gnav-inner" aria-label={ko ? '주요 메뉴' : 'Primary navigation'}>
-      <button className="gnav-brand" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>{ko ? '김정후' : 'Kim Jeonghu'}</button>
-      <div className="gnav-links">{navItems[language].map(([label, id]) => <button key={id} className={activeSection === id ? 'is-active' : ''} onClick={() => go(id)}>{label}</button>)}</div>
-      <button className="gnav-lang" onClick={toggleLanguage} aria-label={ko ? '영어로 보기' : 'View in Korean'}>{ko ? 'EN' : 'KO'}</button>
+  const go = (id: string) => id === 'whoami' ? onOpenWho() : document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  return <aside className="rail">
+    <div>
+      <img className="rail-photo" src="/profile.jpg" alt={ko ? '김정후 프로필 사진' : 'Kim Jeonghu'} />
+      <p className="rail-name">{ko ? '김정후' : 'Kim Jeonghu'}</p>
+      <p className="rail-role">{ko ? '기계·자동차공학, 열관리를 향한 도전' : 'Mechanical & automotive engineering, growing into thermal management'}</p>
+      <p className="rail-meta">{ko ? '공주대학교 기계자동차공학 전공 · Thermal & Energy Solutions Laboratory 학부연구생' : 'Kongju National University · Undergraduate researcher, Thermal & Energy Solutions Laboratory'}</p>
+      <p className="rail-tags">{tags.join(', ')}</p>
+    </div>
+    <nav aria-label={ko ? '주요 메뉴' : 'Primary navigation'}>
+      {navItems[language].map(([label, id]) => <button key={id} className={`rail-link ${activeSection === id ? 'active' : ''}`} onClick={() => go(id)}>{label}</button>)}
     </nav>
-  </header>
+    <div className="rail-foot">
+      <a href="https://github.com/wjdgnrla0309" target="_blank" rel="noreferrer"><GitBranch size={16} />GitHub</a>
+      <a href="/resume.pdf" download><Download size={16} />{ko ? '이력서' : 'Resume'}</a>
+      <button onClick={toggleLanguage} aria-label={ko ? '영어로 보기' : 'View in Korean'}>{ko ? 'English' : '한국어'}</button>
+    </div>
+  </aside>
 }
