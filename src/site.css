@@ -187,3 +187,7 @@ h3{letter-spacing:-.01em}
 @media(max-width:1000px){.rail-link{border-bottom-color:rgba(255,255,255,.14)}.rail-link.active,.rail-link:hover{border-bottom-color:#fff}}
 /* 프로필 사진: 정사각 자르기 대신 원본 비율 그대로 */
 .rail-photo{width:132px;height:auto;object-fit:contain}
+/* 왼쪽 칸 줄바꿈: 태그 하나("Heat exchanger" 등)는 중간에서 끊지 않음 */
+.rail-tags span{white-space:nowrap}
+/* 모바일: 프로젝트 카드 1열(2열이면 칸이 좁아 영어 단어가 중간에서 잘림) */
+@media(max-width:600px){.project-grid{grid-template-columns:1fr}}
