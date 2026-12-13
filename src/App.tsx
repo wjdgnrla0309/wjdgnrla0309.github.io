@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { ArrowUp } from 'lucide-react'
 import { Navbar } from './components/Navbar'
 import { About } from './components/About'
@@ -18,6 +18,14 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('about')
   const [showTop, setShowTop] = useState(false)
   const [showWho, setShowWho] = useState(false)
+  // 스크롤 등장: 섹션·카드·연구 항목이 화면에 들어오면 위로 떠오르며 나타난다
+  useLayoutEffect(() => {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: 0.12 })
+    document.querySelectorAll<HTMLElement>('.section-block, .contact-section, .project-group, .project-card, .focus-row').forEach((el, i) => {
+      el.classList.add('reveal'); el.style.setProperty('--d', `${(i % 3) * 0.08}s`); io.observe(el)
+    })
+    return () => io.disconnect()
+  }, [])
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 700)
     const observer = new IntersectionObserver(entries => {
