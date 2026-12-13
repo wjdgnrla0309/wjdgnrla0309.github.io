@@ -73,3 +73,25 @@
   @keyframes settle{from{transform:scale(1.25)}to{transform:scale(1)}}
 }
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*,*::before,*::after{animation:none!important}}
+/* 카드가 하나뿐인 프로젝트 묶음: 빈 오른쪽 칸 대신 사진|설명을 나란히 (위 2열과 같은 칸 폭) */
+.project-grid:has(>:only-child){grid-template-columns:1fr}
+.project-grid>:only-child .project-card>button{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}
+.project-grid>:only-child .project-card .project-visual{margin:0}
+/* 경험: 항목이 하나라 세로선 타임라인 대신 기간 한 줄 + 설명|세부 2열. shortcut: 항목이 늘면 타임라인 틀로 되돌릴 것 */
+.timeline{display:block}
+.timeline-year{margin-bottom:12px}
+.timeline-content{border-left:0;padding-left:0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:56px;align-content:start}
+.timeline-content>*{grid-column:1}
+.timeline-content>.experience-detail{grid-column:2;grid-row:1/span 3;margin-top:0}
+@media(max-width:1000px){
+ .project-grid>:only-child .project-card>button{grid-template-columns:1fr;gap:0}
+ .project-grid>:only-child .project-card .project-visual{margin:0 0 20px}
+ .timeline-content{grid-template-columns:1fr}
+ .timeline-content>.experience-detail{grid-column:1;grid-row:auto;margin-top:28px}
+}
+/* 모바일 흐름도: 옆으로 밀지 않게 세로로, 화살표는 아래 방향 */
+@media(max-width:600px){
+ .system-map{flex-direction:column;align-items:flex-start;overflow:visible}
+ .system-map i{flex:none;width:1px;height:22px;min-width:0;margin:8px 0 8px 14px}
+ .system-map i:after{right:auto;top:auto;bottom:0;left:-3px;border-left:3px solid transparent;border-right:3px solid transparent;border-top:6px solid currentColor;border-bottom:0}
+}
