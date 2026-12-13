@@ -185,3 +185,5 @@ h3{letter-spacing:-.01em}
 .system-map span{background:#f5f7fa}
 .contact-links a{background:#fff}
 @media(max-width:1000px){.rail-link{border-bottom-color:rgba(255,255,255,.14)}.rail-link.active,.rail-link:hover{border-bottom-color:#fff}}
+/* 프로필 사진: 정사각 자르기 대신 원본 비율 그대로 */
+.rail-photo{width:132px;height:auto;object-fit:contain}
