@@ -160,3 +160,28 @@ dd{font-weight:600}
  .rail nav::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--line)}
  .rail nav::after{z-index:1}
 }
+/* 3차: 전문가 톤 — 글꼴 IBM Plex Sans KR(공학·기술 문서 계열), 본문 흰 바탕, 왼쪽 칸 짙은 남색(도면 표제란 느낌) */
+*,*::before,*::after{font-family:'IBM Plex Sans KR','Noto Sans KR',sans-serif!important}
+:root{--bg:#ffffff;--text:#0f1722;--muted:#46505c;--line:#e2e6eb;--navy:#0e1a2b}
+body{background:#fff;letter-spacing:0;word-spacing:0}
+p{line-height:1.8}
+.hero-copy h1,.section-heading h2,.contact-section h2{font-weight:600;letter-spacing:-.025em}
+h3{letter-spacing:-.01em}
+.rail{background:var(--navy);border-right:0;color:#fff}
+.rail-photo{border-color:rgba(255,255,255,.2)}
+.rail-name{color:#fff;font-weight:600;letter-spacing:-.03em}
+.rail-role{color:#e8edf3}
+.rail-meta{color:#a7b3c2}
+.rail-tags{color:#8fbbee}
+.rail-link{color:#a7b3c2}
+.rail-link:hover{color:#fff}
+.rail-link.active{color:#fff}
+.rail nav::before{background:rgba(255,255,255,.14)}
+.rail-foot a,.rail-foot button{color:#e8edf3}
+.lang-switch{background:transparent;border-color:rgba(255,255,255,.28)}
+.lang-switch button{color:#a7b3c2}
+.lang-switch button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.lang-switch button[aria-pressed=false]:hover{color:#fff}
+.system-map span{background:#f5f7fa}
+.contact-links a{background:#fff}
+@media(max-width:1000px){.rail-link{border-bottom-color:rgba(255,255,255,.14)}.rail-link.active,.rail-link:hover{border-bottom-color:#fff}}
