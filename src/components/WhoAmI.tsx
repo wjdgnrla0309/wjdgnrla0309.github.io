@@ -28,12 +28,12 @@ export function WhoAmI({ onClose }: { onClose: () => void }) {
     }
     return <div className="wa-img">{store[id] ?? def ? <img src={store[id] ?? def} alt={def ? '영암 트랙데이에서 KUMA 팀원들과 포뮬러 차량 앞에서 찍은 단체사진' : label} /> : <p>{label}</p>}{edit && <label className="wa-btn">이미지 선택<input type="file" accept="image/*" hidden onChange={onFile} /></label>}</div>
   }
-  const Head = (_n: number, t: string) => <header className="wa-head"><div><h3>{t}</h3><p>기계자동차공학 · 열관리에 관심</p></div><small>KIM JEONGHU</small></header>
+  const Head = (_n: number, t: string) => <header className="wa-head"><div><h3>{t}</h3><p>기계공학 · 열관리에 관심</p></div><small>KIM JEONGHU</small></header>
   const whoSlides = [
     <>
       {Head(1, "나는 누구인가?")}
       <h4>나를 한 문장으로 소개한다면</h4>
-      <blockquote>{E("intro", '"직접 만들고 실험하며 배우는 기계자동차공학부 학생입니다. 차량 제작에 참여하며 배운 것을 실제로 적용해 보고, 열교환과 냉각을 공부하며 자동차 열관리에 대한 이해를 넓혀 가고 있습니다."')}</blockquote>
+      <blockquote>{E("intro", '"직접 만들고 실험하며 배우는 기계공학전공 학생입니다. 차량 제작에 참여하며 배운 것을 실제로 적용해 보고, 열교환과 냉각을 공부하며 자동차 열관리에 대한 이해를 넓혀 가고 있습니다."')}</blockquote>
       <div className="wa-grid3 wa-kw">{[1, 2, 3].map(i => <div key={i} className="wa-card"><b>키워드 {i}</b>{E(`kw${i}`, ["끈기", "성장", "긍정의 사고"][i - 1])}</div>)}</div>
 
     </>,
