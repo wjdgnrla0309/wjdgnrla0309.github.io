@@ -19,7 +19,7 @@
 
 ## 📌 소개
 
-공주대학교 기계자동차공학부 김정후의 포트폴리오 사이트입니다. 소개 · 학력 · 경력 · 연구 · 프로젝트 · 기술 · 진로설계를 **한 페이지**에 모았고, 한국어/영어 전환을 지원합니다.
+공주대학교 기계자동차공학부 기계공학전공 김정후의 포트폴리오 사이트입니다. 소개 · 학력 · 경력 · 연구 · 프로젝트 · 기술 · 진로설계를 **한 페이지**에 모았고, 한국어/영어 전환을 지원합니다.
 
 **프로젝트:** KUMA Formula Student · KUMA 팀 웹사이트 · 열교환기·배터리 냉각 · Auto Journal 기고 · 달착륙선 낙하 시험(창의적공학설계)
 
@@ -35,7 +35,7 @@
 
 ## 📌 About
 
-Portfolio site of Kim Jeonghu, School of Mechanical & Automotive Engineering, Kongju National University. Profile, education, experience, research, projects, skills and career design are gathered on **one page**, with a Korean/English toggle.
+Portfolio site of Kim Jeonghu, Mechanical Engineering major, School of Mechanical & Automotive Engineering, Kongju National University. Profile, education, experience, research, projects, skills and career design are gathered on **one page**, with a Korean/English toggle.
 
 **Projects:** KUMA Formula Student · KUMA team website · Heat exchangers & battery cooling · Auto Journal article · Lunar lander drop challenge (Creative Engineering Design)
 
