@@ -129,3 +129,27 @@ html{font-size:112.5%}
 .project-grid .project-card .project-content>p:not(.project-category){-webkit-line-clamp:4}
 .project-grid .project-card .project-content h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .project-grid .project-card .project-meta{padding-top:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* 프로젝트 섹션 리디자인: 상자·번호·화살표를 걷어 내고 사진과 글만 남긴다 */
+.project-list{gap:0}
+.project-kind{margin:72px 0 28px;padding:0 0 14px;border-bottom:1px solid var(--line);font:600 1.7rem/1.2 'Wanted Sans Variable','Noto Sans KR',sans-serif;letter-spacing:-.02em;color:var(--text)}
+.project-list>.project-kind:first-child{margin-top:8px}
+.project-grid{gap:48px 32px;align-items:start}
+.project-grid>div,.project-grid>.technical-article{height:auto}
+.project-grid>div>.project-card{height:auto}
+.project-grid .project-card>button{border:0;background:transparent;border-radius:0;height:auto}
+.project-grid .project-card>button:hover{border-color:transparent}
+.project-grid .project-card .project-visual{height:230px;border-radius:2px;background:#10151c}
+.project-grid .project-card .project-visual img{filter:grayscale(.9) contrast(1.05);transition:filter .5s}
+.project-grid .project-card>button:hover .project-visual img,.project-grid .project-card>button:focus-visible .project-visual img{filter:none;transform:none}
+.project-grid .project-visual>span{display:none}
+.project-grid .project-card .project-content{padding:16px 0 0;margin-top:0;border-top:1px solid var(--line);transition:border-color .3s}
+.project-grid .project-card>button:hover .project-content{border-top-color:var(--blue)}
+.project-grid .project-card .project-visual{margin-bottom:16px}
+.project-grid .project-category{letter-spacing:0;text-transform:none;color:var(--muted);font-size:.9rem;font-weight:400}
+.project-grid .project-content h3{font-size:1.35rem;font-weight:600;letter-spacing:-.02em;margin:8px 0 10px}
+.project-grid .project-content>p:not(.project-category){color:var(--muted);font-size:.98rem}
+.project-grid .project-meta{padding-top:12px;font-size:.88rem;font-weight:400;color:var(--muted);opacity:.8}
+.project-grid .view-project{margin-top:14px;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.project-grid .view-project svg{display:none}
+.project-grid .photo-credit{font-size:.7rem}
