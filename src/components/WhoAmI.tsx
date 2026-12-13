@@ -28,7 +28,7 @@ export function WhoAmI({ onClose }: { onClose: () => void }) {
     }
     return <div className="wa-img">{store[id] ?? def ? <img src={store[id] ?? def} alt={def ? '영암 트랙데이에서 KUMA 팀원들과 포뮬러 차량 앞에서 찍은 단체사진' : label} /> : <p>{label}</p>}{edit && <label className="wa-btn">이미지 선택<input type="file" accept="image/*" hidden onChange={onFile} /></label>}</div>
   }
-  const Head = (_n: number, t: string) => <header className="wa-head"><div><h3>{t}</h3><p>기계공학 · 열관리에 관심</p></div><small>KIM JEONGHU</small></header>
+  const Head = (_n: number, t: string) => <header className="wa-head"><div><h3>{t}</h3><p>기계공학 · 열관리에 관심</p></div><small>JEONGHU KIM</small></header>
   const whoSlides = [
     <>
       {Head(1, "나는 누구인가?")}
