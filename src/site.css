@@ -49,3 +49,27 @@
 .project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}
 .contact-section{padding:64px 0}
 @media(max-width:1000px){.project-group{grid-template-columns:1fr;gap:20px}.focus-list{grid-template-columns:1fr}.about-layout{grid-template-columns:1fr}}
+/* 글씨 크기·두께 상향 */
+:root{--muted:#50555a}
+body{font-weight:500;font-size:1.1rem}
+h1,h2,h3{font-weight:600}
+.content .section-heading h2,.contact-section h2{font-size:clamp(2.3rem,3.6vw,3.3rem);font-weight:600;letter-spacing:-.045em}
+.content .eyebrow{font-size:1.1rem;font-weight:600;color:#3e5b6e}
+.rail{--rail:400px}
+.dossier{grid-template-columns:400px minmax(0,1fr)}
+.rail-name{font-size:3.2rem;font-weight:700}
+.rail-role{font-size:1.3rem;font-weight:600}
+.rail-meta,.rail-tags{font-size:1.05rem}
+.rail-link{font-size:1.2rem;font-weight:500}
+.rail-foot{font-size:1.1rem}
+.about-copy{font-size:1.3rem}
+.about-copy p{line-height:1.8}
+.focus-row h3{font-size:1.55rem;font-weight:600}
+.focus-row p{font-size:1.1rem}
+.timeline-content h3{font-weight:600}
+.timeline-content p,.experience-detail li{font-size:1.15rem}
+.project-kind{font-size:1.35rem;font-weight:700}
+.project-grid .project-content h3{font-size:1.65rem;font-weight:600}
+.project-grid .project-content>p:not(.project-category){font-size:1.1rem}
+.project-grid .project-category,.project-grid .project-meta{font-size:1rem;font-weight:500}
+@media(max-width:1000px){.dossier{grid-template-columns:1fr}}
