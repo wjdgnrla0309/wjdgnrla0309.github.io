@@ -211,3 +211,13 @@ h3{letter-spacing:-.01em}
 .project-grid .project-card .project-content .project-meta{font-size:.78rem}
 .technical-article .project-content h3{font-size:1.12rem}
 @media(max-width:1000px){.project-group{grid-template-columns:1fr}}
+/* 사진 출처: 사진 위에 겹치지 않게 사진 바로 아래 작은 줄로 */
+.project-grid .photo-credit{position:static;display:block;margin:-8px 0 12px;padding:0;background:none;font-size:.7rem;line-height:1.4;color:var(--muted)}
+.project-grid>:only-child .project-card>button{grid-template-rows:auto 1fr}
+.project-grid>:only-child .project-visual{grid-column:1;grid-row:1}
+.project-grid>:only-child .photo-credit{grid-column:1;grid-row:2;margin:8px 0 0}
+.project-grid>:only-child .project-content{grid-column:2;grid-row:1/span 2}
+@media(max-width:1000px){.project-grid>:only-child .project-visual,.project-grid>:only-child .photo-credit,.project-grid>:only-child .project-content{grid-column:1;grid-row:auto}.project-grid>:only-child .photo-credit{margin:-8px 0 12px}}
+.project-grid>:only-child .project-card>button{grid-template-rows:auto auto;align-content:start}
+.project-grid>:only-child .project-card .project-visual{margin:0}
+.project-grid>:only-child .project-card>button{row-gap:0}
