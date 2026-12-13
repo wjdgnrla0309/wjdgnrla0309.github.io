@@ -1,1 +1,1 @@
-export function Footer(){return <footer className="site-footer"><strong>JEONGHU KIM</strong><span>MECHANICAL ENGINEERING PORTFOLIO</span><span>© 2026 · DESIGNED &amp; BUILT BY JEONGHU KIM</span></footer>}
+export function Footer(){return <footer className="site-footer"><strong>JEONGHU KIM</strong><span>MECHANICAL ENGINEERING PORTFOLIO</span><a href="mailto:wjdgnrla0309@gmail.com">wjdgnrla0309@gmail.com</a><span>© 2026 · DESIGNED &amp; BUILT BY JEONGHU KIM</span></footer>}
