@@ -76,10 +76,10 @@
 
 /* 시인성: 격자 제거, 본문 대비·크기 상향, 라벨/본문 2열 */
 .wa-slide:has(.wa-sec) p,.wa-slide:has(.wa-sec) .wa-ed,.wa-slide:has(.wa-sec) td{color:#1b1d1f}
-.wa-slide:has(.wa-sec) .wa-card{background:#ecedeb;border-color:rgba(27,29,31,.16);font-size:1.1rem;line-height:1.75}
+.wa-slide:has(.wa-sec) .wa-card{background:#fbfbfb;border-color:rgba(27,29,31,.16);font-size:1.1rem;line-height:1.75}
 .wa-slide:has(.wa-sec) .wa-card b{font-size:1.05rem;color:#3e5b6e}
 .wa-slide h4.wa-sec{font-size:1rem;letter-spacing:.08em;color:#3e5b6e}
-.wa-tl-r{background:#ecedeb;border-color:rgba(27,29,31,.16);padding:22px 26px;grid-template-columns:210px 1fr}
+.wa-tl-r{background:#fbfbfb;border-color:rgba(27,29,31,.16);padding:22px 26px;grid-template-columns:210px 1fr}
 .wa-tl-r.now{padding-right:84px}
 .wa-tl-r>strong{font-size:1.2rem;color:#3e5b6e;line-height:1.4}
 .wa-tl-r.end>strong{color:#c0542b}
@@ -120,10 +120,10 @@
 .wa-seq::before{content:"";position:absolute;left:101px;top:6px;bottom:6px;width:3px;border-radius:2px;background:#3e5b6e;box-shadow:0 0 14px rgba(62,91,110,.35)}
 .wa-seq-r{position:relative;display:grid;grid-template-columns:84px 34px 1fr;align-items:start}
 .wa-seq-y{font:800 1.6rem 'Inter','Wanted Sans Variable',sans-serif;letter-spacing:-.02em;color:#1b1d1f;padding-top:18px}
-.wa-seq-node{position:absolute;left:97px;top:24px;width:11px;height:11px;background:#ecedeb;border:3px solid #3e5b6e;transform:rotate(45deg)}
+.wa-seq-node{position:absolute;left:97px;top:24px;width:11px;height:11px;background:#fbfbfb;border:3px solid #3e5b6e;transform:rotate(45deg)}
 .wa-seq-r.v .wa-seq-node{left:99px;top:15px;width:7px;height:7px;border:0;background:#c0542b;border-radius:50%}
 .wa-seq-r:last-child .wa-seq-node{border-color:var(--orange);background:var(--orange)}
-.wa-sem{display:grid;grid-template-columns:132px 1fr;gap:6px;background:#ecedeb;border:1px solid rgba(27,29,31,.16);padding:22px 28px 20px 24px;position:relative}
+.wa-sem{display:grid;grid-template-columns:132px 1fr;gap:6px;background:#fbfbfb;border:1px solid rgba(27,29,31,.16);padding:22px 28px 20px 24px;position:relative}
 .wa-sem-n{font:800 3.4rem/1 'Inter','Wanted Sans Variable',sans-serif;letter-spacing:-.05em;color:#1b1d1f}
 .wa-sem.end .wa-sem-n{font-size:2.6rem;letter-spacing:-.02em;color:#c0542b}
 .wa-sem-b{display:grid;gap:10px;align-content:start}
