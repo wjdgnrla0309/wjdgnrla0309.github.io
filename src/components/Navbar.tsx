@@ -8,6 +8,7 @@ export function Navbar({ activeSection, onOpenWho }: { activeSection: string; on
   const go = (id: string) => id === 'whoami' ? onOpenWho() : document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   return <aside className="rail">
     <div>
+      <img className="rail-photo" src="/profile.jpg" alt={ko ? '김정후 프로필 사진' : 'Kim Jeonghu'} />
       <p className="rail-name">{ko ? '김정후' : 'Kim Jeonghu'}</p>
       <p className="rail-role">{ko ? '기계·자동차공학, 열관리를 향한 도전' : 'Mechanical & automotive engineering, growing into thermal management'}</p>
       <p className="rail-meta">{ko ? '공주대학교 기계자동차공학 전공 · Thermal & Energy Solutions Laboratory 학부연구생' : 'Kongju National University · Undergraduate researcher, Thermal & Energy Solutions Laboratory'}</p>

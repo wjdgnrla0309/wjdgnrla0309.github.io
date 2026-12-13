@@ -34,3 +34,18 @@
  .content main{padding:0 24px}
  .about-layout,.timeline{grid-template-columns:1fr;gap:32px}
 }
+/* 빈 느낌 줄이기: 간격 축소, 사진은 왼쪽 칸으로, 프로젝트는 분류 제목 옆에 카드 배치 */
+.rail{gap:32px;padding-top:48px}
+.rail-photo{display:block;width:132px;height:132px;object-fit:cover;object-position:top;margin-bottom:24px;border:1px solid var(--line)}
+.about-side .hero-profile{display:none}
+.about-layout{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px}
+.content .section-block{padding:64px 0}
+.content .section-heading{margin-bottom:32px}
+.focus-list{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+.system-map{margin-top:32px}
+.project-group{display:grid;grid-template-columns:170px minmax(0,1fr);gap:0 40px;margin-top:48px;padding-top:16px;border-top:1px solid var(--text)}
+.project-group:first-of-type{margin-top:0}
+.project-kind{margin:0;padding:0;border:0;font-size:1.15rem}
+.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}
+.contact-section{padding:64px 0}
+@media(max-width:1000px){.project-group{grid-template-columns:1fr;gap:20px}.focus-list{grid-template-columns:1fr}.about-layout{grid-template-columns:1fr}}
